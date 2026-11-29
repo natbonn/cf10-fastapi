@@ -1,16 +1,18 @@
 from enum import StrEnum
 
-from fastapi import  FastAPI
+from fastapi import FastAPI
 
-app = FastAPI(title="TeacherApi")
+app = FastAPI(title="TeacherAPI")
 
 teachers = {
     "123456": {
+        "vat": "12345689",
         "name": "Maria",
         "email": "maria@email.gr",
-        "city": "Athens"
+        "city": "athens",
     },
     "789123": {
+        "vat": "92345681",
         "name": "George",
         "email": "george@email.gr",
         "city": "Patra"
@@ -25,12 +27,11 @@ class Role(StrEnum):
 def count_teachers():
     return {"count": len(teachers)}
 
+
 @app.get("/teachers/{city}")
 def get_teacher(city: str) -> dict:
-    for teacher in teachers:
-        if teachers[teacher]["city"] == city:
-            return teachers[teacher]
-    return {}
+    result = teachers.get(city)
+    return result
 
 @app.get("/teachers")
 def list_teachers(
@@ -38,10 +39,3 @@ def list_teachers(
 ) -> list[dict]:
     result = list(teachers.values())
     return result[:limit]
-
-@app.get("/users/{role}")
-def list_by_role(role: Role) -> dict:
-    #TODO: list users by role
-
-
-    return {"role": role}
