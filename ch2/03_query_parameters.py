@@ -1,7 +1,7 @@
 """
 Query parameters
 
-
+fastapi dev ch2/03_query_parameters.py
 """
 
 from fastapi import FastAPI
