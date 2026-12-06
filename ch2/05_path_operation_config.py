@@ -2,9 +2,13 @@
 Path Operation Configuration
 """
 from fastapi import FastAPI, status
-from sentry_sdk.envelope import Item
+from pydantic import BaseModel
 
 app = FastAPI()
+
+class Item(BaseModel):
+    name: str
+    price: float
 
 
 @app.post(
@@ -20,5 +24,5 @@ app = FastAPI()
     },
 
 )
-async def create_item():
-    return {"id": 1}
+async def create_item(item: Item):
+    return {"id": 1, **item.model_dump()}
