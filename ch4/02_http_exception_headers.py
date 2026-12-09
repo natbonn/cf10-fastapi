@@ -6,7 +6,6 @@ HTTP Exceptions with Custom Headers Example
 
 from fastapi import FastAPI, HTTPException, status
 
-
 app = FastAPI()
 
 @app.get("/protected")
