@@ -1,7 +1,7 @@
 """
 FastAPI integration
 
-python 04_fastapi_integration.py
+fast api dev ch6/04_fastapi_integration.py
 """
 
 import os
