@@ -1,10 +1,8 @@
 """
-Basic Connection to PostgreSQL using SQLAlchemy
-
+Basic Connection
 
 python 01_basic_connection.py
 """
-
 
 import os
 
